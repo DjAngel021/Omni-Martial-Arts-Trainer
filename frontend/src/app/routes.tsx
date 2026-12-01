@@ -1,3 +1,4 @@
+
 import {
   Navigate,
   Route,
@@ -7,6 +8,10 @@ import {
 import LoginPage from "../pages/LoginPage";
 import PortalLayout from "../layouts/PortalLayout/PortalLayout";
 import DashboardPage from "../features/dashboard/DashboardPage";
+
+import MartialArtsPage from "../features/martial-arts/pages/MartialArtsPage";
+import MartialArtPage from "../features/martial-arts/pages/MartialArtPage";
+import TrainingPage from "../features/dashboard/TrainingPage";
 
 type AppRoutesProps = {
   isLoggedIn: boolean;
@@ -46,7 +51,24 @@ export default function AppRoutes({
           element={<DashboardPage />}
         />
 
-        {/* Add ProfilePage, TrainingPage, and other portal routes here. */}
+        <Route
+            path="/training"
+            element={<TrainingPage />}
+            />
+
+        {/* Martial Arts Catalogue */}
+        <Route
+          path="/martial-arts"
+          element={<MartialArtsPage />}
+        />
+
+        {/* Reusable individual Martial Art page */}
+        <Route
+          path="/martial-arts/:slug"
+          element={<MartialArtPage />}
+        />
+
+        {/* Other portal routes will be added here */}
       </Route>
 
       {/* Unknown routes */}

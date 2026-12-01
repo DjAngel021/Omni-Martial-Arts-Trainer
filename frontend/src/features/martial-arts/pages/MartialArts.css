@@ -1,0 +1,929 @@
+
+/* =========================================
+   OMNI MARTIAL ARTS TRAINER
+   Catalogue + Individual Martial Art Pages
+========================================= */
+
+
+/* =========================================
+   1. MARTIAL ARTS CATALOGUE
+   Omni black and gold identity
+========================================= */
+
+.martial-arts-page {
+  width: 100%;
+  color: #f4f0e8;
+  padding: 10px 0 40px;
+}
+
+.martial-arts-heading {
+  margin-bottom: 35px;
+}
+
+.martial-arts-eyebrow {
+  margin: 0 0 12px;
+  color: #b99552;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.martial-arts-heading h1 {
+  margin: 0;
+  color: #f5f1e9;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.martial-arts-heading h1 span {
+  color: #c9a45e;
+}
+
+.martial-arts-intro {
+  max-width: 650px;
+  margin-top: 16px;
+  color: #aaa49a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* Search and filters */
+
+.martial-arts-search-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.martial-arts-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 240px;
+  max-width: 540px;
+  gap: 12px;
+  padding: 0 17px;
+  border: 1px solid #39352e;
+  border-radius: 8px;
+  background: #171715;
+  transition: border-color 0.2s ease;
+}
+
+.martial-arts-search:focus-within {
+  border-color: #b99552;
+}
+
+.martial-arts-search > span {
+  color: #c9a45e;
+  font-size: 23px;
+}
+
+.martial-arts-search input {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #f5f1e9;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.martial-arts-search input::placeholder {
+  color: #777168;
+}
+
+.martial-arts-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.martial-filter {
+  padding: 10px 17px;
+  border: 1px solid #39352e;
+  border-radius: 7px;
+  background: #171715;
+  color: #aaa49a;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.martial-filter:hover {
+  border-color: #b99552;
+  color: #e3c78e;
+}
+
+.martial-filter.active {
+  border-color: #c9a45e;
+  background: #c9a45e;
+  color: #171510;
+  font-weight: 700;
+}
+
+
+/* Catalogue section heading */
+
+.martial-arts-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.martial-arts-section-heading h2 {
+  margin: 0;
+  color: #f4f0e8;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.martial-arts-count {
+  flex-shrink: 0;
+  color: #c9a45e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+
+/* Martial arts cards */
+
+.martial-arts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.martial-art-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid #39352e;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #1c1b18, #141412);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.martial-art-card:hover {
+  transform: translateY(-4px);
+  border-color: #b99552;
+  box-shadow: 0 12px 30px #00000030;
+}
+
+.martial-art-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.martial-art-number {
+  color: #c9a45e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.martial-art-category {
+  padding: 6px 10px;
+  border: 1px solid #51432d;
+  border-radius: 5px;
+  background: #282218;
+  color: #d7b878;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.martial-art-card h3 {
+  margin: 0 0 9px;
+  color: #f4f0e8;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.martial-art-origin {
+  margin: 0 0 15px;
+  color: #c9a45e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.martial-art-summary {
+  flex: 1;
+  margin: 0 0 24px;
+  color: #aaa49a;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.martial-art-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 15px;
+  border-top: 1px solid #39352e;
+  color: #c9a45e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.martial-art-arrow {
+  font-size: 19px;
+  transition: transform 0.2s ease;
+}
+
+.martial-art-card:hover .martial-art-arrow {
+  transform: translate(3px, -3px);
+}
+
+
+/* Empty search results */
+
+.martial-arts-empty {
+  padding: 35px;
+  border: 1px solid #39352e;
+  border-radius: 10px;
+  background: #171715;
+  text-align: center;
+}
+
+.martial-arts-empty h3 {
+  color: #f4f0e8;
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.martial-arts-empty p {
+  margin-bottom: 20px;
+  color: #aaa49a;
+  font-size: 13px;
+}
+
+
+/* =========================================
+   2. SHARED MARTIAL ART DETAIL PAGE
+========================================= */
+
+.martial-art-detail-page {
+  --art-background: #f3f5f8;
+  --art-surface: #ffffff;
+  --art-primary: #263c59;
+  --art-secondary: #52759b;
+  --art-accent: #b9cde0;
+  --art-text: #1c2938;
+  --art-muted: #687789;
+  --art-border: #dce3eb;
+
+  width: 100%;
+  max-width: none;
+  min-height: 100%;
+  padding: 24px;
+  overflow: visible;
+  border-radius: 12px;
+  background: var(--art-background);
+  color: var(--art-text);
+  transition: background 0.25s ease;
+}
+
+.martial-art-detail-page * {
+  box-sizing: border-box;
+}
+
+.martial-back-link {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--art-primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.martial-back-link:hover {
+  color: var(--art-secondary);
+}
+
+
+/* Detail hero */
+
+.martial-art-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 290px;
+  gap: 25px;
+  overflow: hidden;
+  padding: 42px;
+  border: 1px solid var(--art-border);
+  border-radius: 15px;
+  background:
+    radial-gradient(
+      ellipse at 85% 45%,
+      var(--art-accent),
+      transparent 65%
+    ),
+    var(--art-surface);
+}
+
+.martial-art-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.martial-art-hero .martial-arts-eyebrow {
+  color: var(--art-secondary);
+}
+
+.martial-art-hero-category {
+  display: inline-block;
+  margin: 8px 0 13px;
+  padding: 7px 12px;
+  border: 1px solid var(--art-border);
+  border-radius: 5px;
+  background: var(--art-background);
+  color: var(--art-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.martial-art-hero h1 {
+  margin: 0;
+  color: var(--art-primary);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(42px, 6vw, 66px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.martial-art-hero-origin {
+  margin: 17px 0 10px;
+  color: var(--art-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.martial-art-hero-description {
+  max-width: 550px;
+  margin: 0;
+  color: var(--art-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.martial-art-hero-symbol {
+  flex-shrink: 0;
+  color: var(--art-accent);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(130px, 20vw, 220px);
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+
+/* Overview and history */
+
+.martial-art-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 22px;
+}
+
+.martial-detail-panel {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid var(--art-border);
+  border-radius: 12px;
+  background: var(--art-surface);
+  box-shadow: 0 7px 22px #00000008;
+}
+
+.martial-detail-panel .martial-arts-eyebrow {
+  color: var(--art-secondary);
+}
+
+.martial-detail-panel h2 {
+  margin: 0 0 13px;
+  color: var(--art-primary);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.martial-detail-panel > p:not(.martial-arts-eyebrow) {
+  margin: 0;
+  color: var(--art-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.martial-characteristics {
+  margin-top: 18px;
+}
+
+.martial-detail-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.martial-detail-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px;
+  border: 1px solid var(--art-border);
+  border-radius: 8px;
+  background: var(--art-background);
+}
+
+.martial-detail-list-item > span {
+  flex-shrink: 0;
+  color: var(--art-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.martial-detail-list-item p {
+  margin: 0;
+  color: var(--art-text);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   3. LESSON LIBRARY
+========================================= */
+
+.martial-lessons-section {
+  margin-top: 27px;
+}
+
+.martial-lessons-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 17px;
+}
+
+.martial-lessons-heading h2,
+.martial-ai-section h2 {
+  margin: 0 0 10px;
+  color: var(--art-primary);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 29px;
+  font-weight: 500;
+}
+
+.martial-lessons-heading p:not(.martial-arts-eyebrow),
+.martial-ai-content > p:not(.martial-arts-eyebrow) {
+  max-width: 650px;
+  color: var(--art-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.martial-lesson-count {
+  flex-shrink: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--art-border);
+  border-radius: 7px;
+  background: var(--art-surface);
+  color: var(--art-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.martial-lessons-list {
+  display: grid;
+  gap: 13px;
+}
+
+.martial-lesson-card {
+  overflow: hidden;
+  border: 1px solid var(--art-border);
+  border-radius: 12px;
+  background: var(--art-surface);
+  box-shadow: 0 5px 18px #00000008;
+}
+
+.martial-lesson-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+  padding: 19px;
+  border: 0;
+  background: transparent;
+  color: var(--art-text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.martial-lesson-toggle:hover {
+  background: var(--art-background);
+}
+
+.martial-lesson-number {
+  display: grid;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--art-background);
+  color: var(--art-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.martial-lesson-title-group {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+}
+
+.martial-lesson-title-group strong {
+  color: var(--art-primary);
+  font-size: 14px;
+}
+
+.martial-lesson-title-group > span {
+  color: var(--art-muted);
+  font-size: 11px;
+}
+
+.martial-lesson-expand {
+  color: var(--art-secondary);
+  font-size: 25px;
+}
+
+.martial-lesson-content {
+  padding: 0 20px 22px;
+  border-top: 1px solid var(--art-border);
+}
+
+.martial-lesson-description {
+  margin: 18px 0;
+  color: var(--art-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.martial-lesson-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.martial-lesson-content h3 {
+  margin: 0 0 10px;
+  color: var(--art-primary);
+  font-size: 13px;
+}
+
+.martial-lesson-content ul {
+  margin: 0;
+  padding-left: 19px;
+}
+
+.martial-lesson-content li {
+  padding: 4px 0;
+  color: var(--art-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.martial-lesson-mistakes {
+  margin-top: 20px;
+  padding: 17px;
+  border: 1px solid var(--art-border);
+  border-left: 3px solid var(--art-secondary);
+  border-radius: 9px;
+  background: var(--art-background);
+}
+
+
+/* Video tutorial placeholder */
+
+.martial-video-panel {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--art-border);
+  border-radius: 10px;
+  background: var(--art-background);
+}
+
+.martial-video-placeholder {
+  display: grid;
+  flex-shrink: 0;
+  width: 110px;
+  aspect-ratio: 16 / 10;
+  place-items: center;
+  border-radius: 7px;
+  background: linear-gradient(
+    135deg,
+    var(--art-primary),
+    var(--art-secondary)
+  );
+  color: #ffffff;
+}
+
+.martial-video-placeholder span {
+  font-size: 25px;
+}
+
+.martial-video-panel h3 {
+  margin: 5px 0;
+}
+
+.martial-video-panel p:not(.martial-arts-eyebrow) {
+  margin: 0;
+  color: var(--art-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.martial-lessons-empty {
+  padding: 30px;
+  border: 1px solid var(--art-border);
+  border-radius: 12px;
+  background: var(--art-surface);
+}
+
+.martial-lessons-empty h3 {
+  color: var(--art-primary);
+}
+
+.martial-lessons-empty p {
+  color: var(--art-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   4. AI TECHNIQUE CHECKER PREVIEW
+========================================= */
+
+.martial-ai-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 24px;
+  padding: 27px;
+  border: 1px solid var(--art-border);
+  border-radius: 13px;
+  background: var(--art-surface);
+}
+
+.martial-ai-content {
+  flex: 1;
+}
+
+.martial-ai-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 10px;
+  color: var(--art-muted);
+  font-size: 11px;
+}
+
+.martial-ai-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d19a36;
+}
+
+.martial-ai-visual {
+  display: grid;
+  flex-shrink: 0;
+  width: 150px;
+  height: 125px;
+  place-content: center;
+  border: 1px solid var(--art-border);
+  border-radius: 12px;
+  background: var(--art-background);
+  text-align: center;
+}
+
+.martial-ai-visual span {
+  color: var(--art-primary);
+  font-size: 42px;
+  font-weight: 800;
+}
+
+.martial-ai-visual p {
+  margin: 0;
+  color: var(--art-secondary);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+
+/* =========================================
+   5. NEXT STEP
+========================================= */
+
+.martial-art-next-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 24px;
+  padding: 27px;
+  border: 1px solid var(--art-border);
+  border-radius: 13px;
+  background: var(--art-surface);
+}
+
+.martial-art-next-step h2 {
+  margin: 0 0 10px;
+  color: var(--art-primary);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.martial-art-next-step p:not(.martial-arts-eyebrow) {
+  max-width: 580px;
+  margin: 0;
+  color: var(--art-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.martial-start-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 18px;
+  border: 1px solid var(--art-primary);
+  border-radius: 7px;
+  background: var(--art-primary);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.martial-start-button:hover {
+  background: var(--art-secondary);
+  border-color: var(--art-secondary);
+}
+
+/* =========================================
+   7. RESPONSIVE DESIGN
+========================================= */
+@media (max-width: 900px) {
+  .martial-arts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .martial-art-hero {
+    min-height: 250px;
+    padding: 30px;
+  }
+
+  .martial-art-hero-symbol {
+    font-size: 140px;
+  }
+}
+
+@media (max-width: 750px) {
+  .martial-art-detail-page {
+    padding: 15px;
+  }
+
+  .martial-art-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .martial-lessons-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .martial-lesson-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .martial-ai-section {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .martial-ai-visual {
+    width: 100%;
+    height: 100px;
+  }
+
+  .martial-art-next-step {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 550px) {
+  .martial-arts-search-section {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .martial-arts-search {
+    max-width: none;
+  }
+
+  .martial-arts-filters {
+    width: 100%;
+  }
+
+  .martial-filter {
+    flex: 1;
+  }
+
+  .martial-arts-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .martial-art-hero {
+    min-height: 220px;
+    padding: 23px;
+  }
+
+  .martial-art-hero-symbol {
+    position: absolute;
+    right: 10px;
+    bottom: 5px;
+    font-size: 110px;
+    opacity: 0.35;
+  }
+
+  .martial-detail-panel {
+    padding: 19px;
+  }
+
+  .martial-lesson-toggle {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .martial-lesson-content {
+    padding: 0 14px 17px;
+  }
+
+  .martial-video-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .martial-video-placeholder {
+    width: 100%;
+  }
+
+  .martial-art-next-step {
+    padding: 20px;
+  }
+}

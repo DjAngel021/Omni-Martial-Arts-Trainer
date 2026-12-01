@@ -1,4 +1,5 @@
 import "./DashboardPage.css";
+import { Link } from "react-router-dom";
 
 const stats = [
   {
@@ -159,14 +160,9 @@ export default function DashboardPage() {
             arts skills.
           </p>
 
-          <button
-            className="dashboard-action-button"
-            onClick={() => {
-              window.location.href = "/training";
-            }}
-          >
+          <Link to="/training" className="dashboard-action-button">
             Go to Training <span>→</span>
-          </button>
+            </Link>
         </article>
 
         <article className="dashboard-panel">
@@ -178,14 +174,12 @@ export default function DashboardPage() {
             learn about their techniques.
           </p>
 
-          <button
+          <Link
+            to="/martial-arts"
             className="dashboard-action-button secondary-action"
-            onClick={() => {
-              window.location.href = "/martial-arts";
-            }}
-          >
+            >
             Explore Arts <span>→</span>
-          </button>
+            </Link>
         </article>
       </section>
 

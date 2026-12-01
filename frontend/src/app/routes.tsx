@@ -6,20 +6,12 @@ import {
 
 import LoginPage from "../pages/LoginPage";
 import PortalLayout from "../layouts/PortalLayout/PortalLayout";
+import DashboardPage from "../features/dashboard/DashboardPage";
 
 type AppRoutesProps = {
   isLoggedIn: boolean;
   onLogin: () => void;
 };
-
-function DashboardPage() {
-  return (
-    <main style={{ padding: "40px", color: "#f4f0e8" }}>
-      <h1>Training Dashboard</h1>
-      <p>Welcome to your martial arts training journey.</p>
-    </main>
-  );
-}
 
 export default function AppRoutes({
   isLoggedIn,

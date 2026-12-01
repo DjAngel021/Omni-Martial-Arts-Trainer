@@ -15,14 +15,15 @@ export default function StatCard({
   icon,
 }: StatCardProps) {
   return (
-    <article className="stat-card">
-      <div className="stat-card-top">
-        <span>{label}</span>
-        <span className="stat-card-icon">{icon}</span>
+    <article className="omni-stat-card">
+      <div className="omni-stat-top">
+        <span className="omni-stat-label">{label}</span>
+        <span className="omni-stat-icon">{icon}</span>
       </div>
 
-      <strong className="stat-card-value">{value}</strong>
-      <p>{description}</p>
+      <div className="omni-stat-value">{value}</div>
+
+      <p className="omni-stat-description">{description}</p>
     </article>
   );
 }

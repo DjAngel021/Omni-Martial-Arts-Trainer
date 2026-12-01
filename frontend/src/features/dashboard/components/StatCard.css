@@ -1,47 +1,70 @@
 
-.stat-card {
+.omni-stat-card {
   min-width: 0;
   padding: 22px;
-  border: 1px solid #302d24;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #171719, #101012);
+  border: 1px solid #29292e;
   border-radius: 12px;
-  background: #12130f;
-  transition: border-color 180ms ease, transform 180ms ease;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.stat-card:hover {
-  border-color: #80683e;
-  transform: translateY(-2px);
+.omni-stat-card::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: -45px;
+  bottom: -55px;
+  background: rgba(255, 55, 75, 0.08);
+  filter: blur(25px);
 }
 
-.stat-card-top {
+.omni-stat-card:hover {
+  border-color: #a62b3b;
+  transform: translateY(-3px);
+}
+
+.omni-stat-top {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
 }
 
-.stat-card-top > span:first-child {
-  color: #9a8a69;
-  font-size: 9px;
-  letter-spacing: 1.5px;
+.omni-stat-label {
+  color: #99999f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
 }
 
-.stat-card-icon {
-  color: #d0ab62;
-  font-size: 19px;
+.omni-stat-icon {
+  color: #ff5268;
+  font-size: 20px;
 }
 
-.stat-card-value {
-  display: block;
+.omni-stat-value {
   margin-top: 20px;
-  color: #f4f0e8;
-  font-family: Georgia, serif;
-  font-size: 32px;
-  font-weight: 500;
+  color: #f4f4f5;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
-.stat-card p {
+.omni-stat-description {
   margin: 7px 0 0;
-  color: #99958b;
+  color: #77777f;
   font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .omni-stat-card {
+    transition: none;
+  }
+
+  .omni-stat-card:hover {
+    transform: none;
+  }
 }

@@ -1,130 +1,197 @@
-
-import StatCard from "./components/StatCard";
 import "./DashboardPage.css";
 
-const statistics = [
+const stats = [
   {
-    label: "TRAINING SESSIONS",
-    value: "0",
-    description: "Sessions completed",
+    label: "Training Hours",
+    value: "24.5",
+    detail: "Total time trained",
     icon: "◷",
   },
   {
-    label: "TRAINING HOURS",
-    value: "0.0",
-    description: "Total hours practiced",
-    icon: "◴",
+    label: "Total XP",
+    value: "2,450",
+    detail: "Experience earned",
+    icon: "✦",
   },
   {
-    label: "TECHNIQUES LEARNED",
-    value: "0",
-    description: "Techniques discovered",
-    icon: "⚔",
+    label: "Techniques",
+    value: "32",
+    detail: "Techniques practised",
+    icon: "🥋",
   },
   {
-    label: "CURRENT LEVEL",
-    value: "01",
-    description: "Beginner",
-    icon: "武",
+    label: "Training Streak",
+    value: "7 Days",
+    detail: "Keep the momentum",
+    icon: "🔥",
   },
+];
+
+const weeklyActivity = [
+  { day: "MON", minutes: 45 },
+  { day: "TUE", minutes: 30 },
+  { day: "WED", minutes: 60 },
+  { day: "THU", minutes: 20 },
+  { day: "FRI", minutes: 50 },
+  { day: "SAT", minutes: 75 },
+  { day: "SUN", minutes: 0 },
 ];
 
 export default function DashboardPage() {
   return (
-    <div className="dashboard-page">
+    <main className="dashboard-page">
+      {/* Dashboard heading */}
       <section className="dashboard-welcome">
         <div>
-          <p className="dashboard-eyebrow">YOUR TRAINING JOURNEY</p>
-          <h1>Welcome back, Student.</h1>
-          <p>
-            Every training session brings you one step closer to mastery.
+          <p className="dashboard-eyebrow">
+            OMNI / TRAINING COMMAND CENTRE
+          </p>
+
+          <h1>
+            Welcome back, <span>Warrior.</span>
+          </h1>
+
+          <p className="dashboard-subtitle">
+            Every session makes you stronger. Keep moving forward.
           </p>
         </div>
 
-        <span className="dashboard-welcome-tag">
-          DISCIPLINE · RESPECT · PERSEVERANCE
-        </span>
+        <div className="dashboard-status">
+          <span className="status-indicator"></span>
+          SYSTEM ONLINE
+        </div>
       </section>
 
-      <section className="dashboard-statistics">
-        {statistics.map((stat) => (
-          <StatCard key={stat.label} {...stat} />
+      {/* Statistics */}
+      <section className="dashboard-stats">
+        {stats.map((stat) => (
+          <article className="stat-card" key={stat.label}>
+            <div className="stat-card-top">
+              <span className="stat-icon">{stat.icon}</span>
+              <span className="stat-label">{stat.label}</span>
+            </div>
+
+            <h2>{stat.value}</h2>
+
+            <p>{stat.detail}</p>
+          </article>
         ))}
       </section>
 
-      <div className="dashboard-grid">
-        <section className="dashboard-panel">
-          <div className="dashboard-panel-heading">
-            <h2>My martial arts journey</h2>
-            <span>CURRENT STATUS</span>
+      {/* Main dashboard content */}
+      <section className="dashboard-main-grid">
+        {/* Weekly activity */}
+        <article className="dashboard-panel activity-panel">
+          <div className="panel-heading">
+            <div>
+              <p className="panel-eyebrow">YOUR CONSISTENCY</p>
+              <h2>Weekly Activity</h2>
+            </div>
+
+            <span className="panel-tag">THIS WEEK</span>
           </div>
 
-          <div className="dashboard-rank">
-            <div className="dashboard-rank-symbol">初</div>
+          <div className="activity-chart">
+            {weeklyActivity.map((activity) => (
+              <div className="activity-day" key={activity.day}>
+                <div className="activity-bar-container">
+                  <div
+                    className="activity-bar"
+                    style={{
+                      height: `${(activity.minutes / 75) * 100}%`,
+                    }}
+                    title={`${activity.minutes} minutes`}
+                  ></div>
+                </div>
+
+                <span>{activity.day}</span>
+              </div>
+            ))}
+          </div>
+
+          <p className="activity-note">
+            Your training activity will appear here as you record sessions.
+          </p>
+        </article>
+
+        {/* Training path */}
+        <article className="dashboard-panel training-panel">
+          <div className="panel-heading">
+            <div>
+              <p className="panel-eyebrow">YOUR DEVELOPMENT</p>
+              <h2>Training Path</h2>
+            </div>
+          </div>
+
+          <div className="training-rank">
+            <div className="rank-symbol">I</div>
 
             <div>
+              <span className="rank-label">CURRENT LEVEL</span>
               <h3>Beginner</h3>
-              <p>
-                Your journey starts here. Learn the foundations,
-                develop your technique, and build consistency.
-              </p>
             </div>
           </div>
 
-          <div className="dashboard-progress-track">
-            <div className="dashboard-progress-fill" />
+          <div className="progress-heading">
+            <span>Learning progress</span>
+            <strong>35%</strong>
           </div>
 
-          <p className="dashboard-progress-caption">
-            Your mastery progress will appear here.
+          <div className="progress-track">
+            <div className="progress-fill"></div>
+          </div>
+
+          <p className="training-note">
+            Keep practising and complete assessments to demonstrate your
+            skills and unlock further levels.
           </p>
-        </section>
-
-        <section className="dashboard-panel">
-          <div className="dashboard-panel-heading">
-            <h2>Next steps</h2>
-          </div>
-
-          <div className="dashboard-next-step">
-            <span>01</span>
-            <div>
-              <h3>Explore martial arts</h3>
-              <p>Discover disciplines and training styles.</p>
-            </div>
-          </div>
-
-          <div className="dashboard-next-step">
-            <span>02</span>
-            <div>
-              <h3>Learn your first technique</h3>
-              <p>Start building your fundamentals.</p>
-            </div>
-          </div>
-
-          <div className="dashboard-next-step">
-            <span>03</span>
-            <div>
-              <h3>Record your first session</h3>
-              <p>Begin tracking your training progress.</p>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <section className="dashboard-panel dashboard-activity">
-        <div className="dashboard-panel-heading">
-          <h2>Recent training activity</h2>
-          <span>TRAINING HISTORY</span>
-        </div>
-
-        <div className="dashboard-empty-state">
-          <span>武</span>
-          <h3>Your journey is waiting.</h3>
-          <p>
-            Your completed training sessions will appear here.
-          </p>
-        </div>
+        </article>
       </section>
-    </div>
+
+      {/* Bottom dashboard panels */}
+      <section className="dashboard-bottom-grid">
+        <article className="dashboard-panel">
+          <p className="panel-eyebrow">NEXT STEP</p>
+          <h2>Continue Training</h2>
+
+          <p className="bottom-panel-description">
+            Pick up where you left off and continue developing your martial
+            arts skills.
+          </p>
+
+          <button
+            className="dashboard-action-button"
+            onClick={() => {
+              window.location.href = "/training";
+            }}
+          >
+            Go to Training <span>→</span>
+          </button>
+        </article>
+
+        <article className="dashboard-panel">
+          <p className="panel-eyebrow">YOUR JOURNEY</p>
+          <h2>Explore Martial Arts</h2>
+
+          <p className="bottom-panel-description">
+            Discover different martial arts, explore their histories, and
+            learn about their techniques.
+          </p>
+
+          <button
+            className="dashboard-action-button secondary-action"
+            onClick={() => {
+              window.location.href = "/martial-arts";
+            }}
+          >
+            Explore Arts <span>→</span>
+          </button>
+        </article>
+      </section>
+
+      <p className="dashboard-footer">
+        OMNI MARTIAL ARTS TRAINER <span>///</span> TRAIN WITH PURPOSE
+      </p>
+    </main>
   );
 }

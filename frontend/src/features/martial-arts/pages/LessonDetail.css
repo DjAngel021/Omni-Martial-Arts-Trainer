@@ -1,0 +1,186 @@
+
+/* =====================================
+   OMNI - FULL LESSON EXPERIENCE
+===================================== */
+
+.lesson-detail-page {
+  min-height: 100vh;
+  padding: 32px clamp(18px, 5vw, 70px) 70px;
+  background: var(--art-background, #f5f8fc);
+  color: var(--art-text, #17243a);
+  font-family: inherit;
+}
+
+/* Back button */
+
+.lesson-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--art-border, #d6e0ec);
+  border-radius: 8px;
+  background: var(--art-surface, #ffffff);
+  color: var(--art-text, #17243a);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.lesson-back-button:hover {
+  background: var(--art-primary, #2563eb);
+  color: white;
+}
+
+/* Lesson introduction */
+
+.lesson-detail-header {
+  max-width: 950px;
+  margin: 42px auto 32px;
+}
+
+.lesson-detail-header > p:first-child {
+  color: var(--art-primary, #2563eb);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.lesson-detail-header > span {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: var(--art-primary, #2563eb);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lesson-detail-header h1 {
+  margin: 18px 0 12px;
+  color: var(--art-text, #17243a);
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.15;
+}
+
+.lesson-detail-header p {
+  color: var(--art-muted, #64748b);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.lesson-detail-header p:last-child {
+  max-width: 750px;
+}
+
+/* Video tutorial */
+
+.lesson-video-section {
+  max-width: 950px;
+  margin: 0 auto 26px;
+  padding: 20px;
+  border: 1px solid var(--art-border, #d6e0ec);
+  border-radius: 14px;
+  background: var(--art-surface, #ffffff);
+}
+
+.lesson-video-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #101827;
+  color: white;
+}
+
+.lesson-video-placeholder span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--art-primary, #2563eb);
+  font-size: 26px;
+}
+
+.lesson-video-placeholder p {
+  margin-top: 15px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.lesson-video-section h2 {
+  margin: 20px 0 8px;
+  color: var(--art-text, #17243a);
+  font-size: 20px;
+}
+
+.lesson-video-section > p {
+  color: var(--art-muted, #64748b);
+  font-size: 14px;
+}
+
+/* Learning content panels */
+
+.lesson-detail-panel {
+  max-width: 950px;
+  margin: 0 auto 20px;
+  padding: 26px 30px;
+  border: 1px solid var(--art-border, #d6e0ec);
+  border-radius: 14px;
+  background: var(--art-surface, #ffffff);
+}
+
+.lesson-detail-panel h2 {
+  margin: 0 0 20px;
+  color: var(--art-text, #17243a);
+  font-size: 21px;
+}
+
+.lesson-detail-panel ul {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.lesson-detail-panel li {
+  padding-left: 5px;
+  color: var(--art-muted, #64748b);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.lesson-detail-panel li::marker {
+  color: var(--art-primary, #2563eb);
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+  .lesson-detail-page {
+    padding: 20px 15px 45px;
+  }
+
+  .lesson-detail-header {
+    margin-top: 30px;
+  }
+
+  .lesson-video-section {
+    padding: 12px;
+  }
+
+  .lesson-video-placeholder {
+    min-height: 190px;
+  }
+
+  .lesson-detail-panel {
+    padding: 22px 18px;
+  }
+}

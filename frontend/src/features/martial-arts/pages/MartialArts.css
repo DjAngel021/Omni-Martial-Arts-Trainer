@@ -927,3 +927,128 @@
     padding: 20px;
   }
 }
+
+
+/* LESSON PREVIEW SPACING */
+
+.martial-lesson-preview {
+  display: grid;
+  gap: 16px;
+  padding: 18px 22px 22px;
+  border-top: 1px solid var(--art-border);
+}
+
+.martial-lesson-preview > p {
+  margin: 0;
+  color: var(--art-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.martial-lesson-preview-objectives {
+  display: grid;
+  gap: 10px;
+}
+
+.martial-lesson-preview-objectives strong {
+  color: var(--art-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.martial-lesson-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.martial-lesson-tags span {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border: 1px solid var(--art-border);
+  border-radius: 20px;
+  background: var(--art-background);
+  color: var(--art-text);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .martial-lesson-preview {
+    padding: 15px;
+  }
+
+  .martial-lesson-tags {
+    gap: 6px;
+  }
+}
+
+/* =========================================
+   KARATE PAGE - QUICK ACTIONS
+========================================= */
+
+/* QUICK ACTIONS INSIDE HERO CARD */
+
+.martial-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.martial-quick-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid var(--art-primary);
+  border-radius: 7px;
+  background: var(--art-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.martial-quick-actions a:hover {
+  background: var(--art-secondary);
+  border-color: var(--art-secondary);
+  transform: translateY(-2px);
+}
+
+.martial-quick-actions a.secondary {
+  background: transparent;
+  color: var(--art-primary);
+}
+
+.martial-quick-actions a.secondary:hover {
+  background: var(--art-background);
+}
+
+.martial-open-lesson-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 11px 17px;
+  border: 1px solid var(--art-primary);
+  border-radius: 7px;
+  background: var(--art-primary);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.martial-open-lesson-button:hover {
+  background: var(--art-secondary);
+  border-color: var(--art-secondary);
+}

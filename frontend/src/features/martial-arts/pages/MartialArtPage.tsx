@@ -2,19 +2,11 @@
 import { useState, type CSSProperties } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { martialArts } from "../data/martialArtsData";
+import LessonDetail, { type LessonDetailProps } from "./LessonDetail";
 import "./MartialArts.css";
 
-
-type Lesson = {
+type Lesson = Omit<LessonDetailProps, "onBack" | "style"> & {
   id: number;
-  title: string;
-  level: string;
-  duration: string;
-  description: string;
-  objectives: string[];
-  techniques: string[];
-  commonMistakes: string[];
-  videoTitle: string;
 };
 
 const karateLessons: Lesson[] = [
@@ -93,8 +85,10 @@ const karateLessons: Lesson[] = [
 ];
 
 export default function MartialArtPage() {
-  const { slug } = useParams();
+  const { slug } = useParams<{ slug: string }>();
+
   const [expandedLesson, setExpandedLesson] = useState<number | null>(1);
+  const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
 
   const art = martialArts.find((item) => item.slug === slug);
 
@@ -102,28 +96,70 @@ export default function MartialArtPage() {
     return <Navigate to="/martial-arts" replace />;
   }
 
-  const isKarate = art.slug === "karate";
-  const lessons = isKarate ? karateLessons : [];
+  const lessons: Lesson[] =
+    art.slug === "karate" ? karateLessons : [];
+
+  const themeStyle = {
+    "--art-background": art.theme.colors.background,
+    "--art-surface": art.theme.colors.surface,
+    "--art-primary": art.theme.colors.primary,
+    "--art-secondary": art.theme.colors.secondary,
+    "--art-accent": art.theme.colors.accent,
+    "--art-text": art.theme.colors.text,
+    "--art-muted": art.theme.colors.muted,
+    "--art-border": art.theme.colors.border,
+  } as CSSProperties;
+
+  const openLesson = (lesson: Lesson) => {
+    setSelectedLesson(lesson);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const openFirstLesson = () => {
+    if (lessons.length > 0) {
+      openLesson(lessons[0]);
+    }
+  };
+
+  const closeLesson = () => {
+    setSelectedLesson(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Show the reusable full lesson detail component when a lesson is selected.
+  if (selectedLesson) {
+    return (
+      <LessonDetail
+        {...selectedLesson}
+        onBack={closeLesson}
+        style={themeStyle}
+      />
+    );
+  }
 
   return (
     <main
-        className={`martial-art-detail-page theme-${art.slug}`}
-        style={
-            {
-            "--art-background": art.theme.colors.background,
-            "--art-surface": art.theme.colors.surface,
-            "--art-primary": art.theme.colors.primary,
-            "--art-secondary": art.theme.colors.secondary,
-            "--art-accent": art.theme.colors.accent,
-            "--art-text": art.theme.colors.text,
-            "--art-muted": art.theme.colors.muted,
-            "--art-border": art.theme.colors.border,
-            } as CSSProperties
-        }
+      className={`martial-art-detail-page theme-${art.slug}`}
+      style={themeStyle}
     >
       <Link to="/martial-arts" className="martial-back-link">
         ← Back to Martial Arts Library
       </Link>
+
+      <div className="martial-quick-actions">
+        <Link to="/training">
+          Go to Training →
+        </Link>
+
+        <button
+          type="button"
+          className="secondary"
+          onClick={openFirstLesson}
+          disabled={lessons.length === 0}
+        >
+          Open Full Lessons →
+        </button>
+      </div>
 
       <section className="martial-art-hero">
         <div className="martial-art-hero-content">
@@ -146,7 +182,7 @@ export default function MartialArtPage() {
           </p>
         </div>
 
-        <div className="martial-art-hero-symbol">
+        <div className="martial-art-hero-symbol" aria-hidden="true">
           {art.name.charAt(0)}
         </div>
       </section>
@@ -193,10 +229,12 @@ export default function MartialArtPage() {
         </div>
       </section>
 
-      <section className="martial-lessons-section">
+      <section className="martial-lessons-section" id="martial-lessons">
         <div className="martial-lessons-heading">
           <div>
-            <p className="martial-arts-eyebrow">05 / LEARNING LIBRARY</p>
+            <p className="martial-arts-eyebrow">
+              05 / LEARNING LIBRARY
+            </p>
             <h2>{art.name} Lessons</h2>
             <p>
               Follow structured lessons, learn techniques and develop
@@ -221,7 +259,9 @@ export default function MartialArtPage() {
                     className="martial-lesson-toggle"
                     aria-expanded={isExpanded}
                     onClick={() =>
-                      setExpandedLesson(isExpanded ? null : lesson.id)
+                      setExpandedLesson(
+                        isExpanded ? null : lesson.id
+                      )
                     }
                   >
                     <span className="martial-lesson-number">
@@ -235,10 +275,37 @@ export default function MartialArtPage() {
                       </span>
                     </span>
 
-                    <span className="martial-lesson-expand">
+                    <span
+                      className="martial-lesson-expand"
+                      aria-hidden="true"
+                    >
                       {isExpanded ? "−" : "+"}
                     </span>
                   </button>
+
+                  {!isExpanded && (
+                    <div className="martial-lesson-preview">
+                      <p>{lesson.description}</p>
+
+                      <div className="martial-lesson-preview-objectives">
+                        <strong>What you'll learn</strong>
+
+                        <div className="martial-lesson-tags">
+                          {lesson.objectives.map((objective) => (
+                            <span key={objective}>{objective}</span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="martial-open-lesson-button"
+                        onClick={() => openLesson(lesson)}
+                      >
+                        Open Full Lesson →
+                      </button>
+                    </div>
+                  )}
 
                   {isExpanded && (
                     <div className="martial-lesson-content">
@@ -291,6 +358,14 @@ export default function MartialArtPage() {
                           </p>
                         </div>
                       </div>
+
+                      <button
+                        type="button"
+                        className="martial-open-lesson-button"
+                        onClick={() => openLesson(lesson)}
+                      >
+                        Open Full Lesson →
+                      </button>
                     </div>
                   )}
                 </article>
@@ -310,7 +385,9 @@ export default function MartialArtPage() {
 
       <section className="martial-ai-section">
         <div className="martial-ai-content">
-          <p className="martial-arts-eyebrow">06 / INTELLIGENT COACHING</p>
+          <p className="martial-arts-eyebrow">
+            06 / INTELLIGENT COACHING
+          </p>
           <h2>AI Technique Checker</h2>
           <p>
             Practise a technique and receive movement feedback from
@@ -332,7 +409,9 @@ export default function MartialArtPage() {
 
       <section className="martial-art-next-step">
         <div>
-          <p className="martial-arts-eyebrow">YOUR TRAINING JOURNEY</p>
+          <p className="martial-arts-eyebrow">
+            YOUR TRAINING JOURNEY
+          </p>
           <h2>Ready to start learning?</h2>
           <p>
             Build your knowledge and develop your skills through
